@@ -1,0 +1,14 @@
+#lang rhombus
+import:
+  gui
+
+def counter = gui.Obs(0)
+def label = gui.Label(counter.map(fun(v): to_string(v)))
+def btn = gui.Button("increment",
+                     ~action: fun(): counter.update(fun(v): v+1))
+
+gui.Window(
+  gui.HPanel(
+    btn,
+    label,
+    ~min_size: [150,#false])).run()
