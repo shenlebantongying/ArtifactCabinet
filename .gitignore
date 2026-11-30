@@ -21,6 +21,7 @@
 .metals/
 *.asv
 *.DotSettings.user
+TAGS
 
 __pycache__/
 .ccls-cache/
