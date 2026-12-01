@@ -1,0 +1,16 @@
+#lang rhombus
+
+def o = Port.Input.open_file("./data/rosalind_dna.txt").read_line()
+
+def ACGT_count =  MutableList[0,0,0,0]
+
+for (v in o):
+  match v
+  | Char"A": ACGT_count[0] := ACGT_count[0]+1
+  | Char"C": ACGT_count[1] := ACGT_count[1]+1
+  | Char"G": ACGT_count[2] := ACGT_count[2]+1
+  | Char"T": ACGT_count[3] := ACGT_count[3]+1
+
+ACGT_count.map((to_string(_)))
+
+println(String.join(ACGT_count.to_list(), " "))

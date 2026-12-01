@@ -1,0 +1,18 @@
+#lang rhombus
+
+def o = Port.Input.open_file("./data/rosalind_dna.txt").read_line().to_list()
+
+fun get_head(A,C,G,T,o):
+  match o
+  | []: [A,C,G,T]
+  | [Char"A", os, ...]: get_head(A+1,C,G,T,[os,...])
+  | [Char"C", os, ...]: get_head(A,C+1,G,T,[os,...])
+  | [Char"G", os, ...]: get_head(A,C,G+1,T,[os,...])
+  | [Char"T", os, ...]: get_head(A,C,G,T+1,[os,...])
+
+// TODO read |>
+
+get_head(0,0,0,0,o)
+  |> (_.map(to_string))
+  |> (String.join(_, " "))
+  |> println
