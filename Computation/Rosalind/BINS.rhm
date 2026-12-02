@@ -1,0 +1,29 @@
+#lang rhombus
+
+// binary search
+
+def f = Port.Input.open_file("./data/rosalind_bins.txt")
+
+def _ = f.read_line()
+def _ = f.read_line()
+
+def lst = f.read_line().split().map((_.to_number()))
+def targets = f.read_line().split().map((_.to_number()))
+
+
+// l,r -> left, right
+fun find(lst,target):
+    recur rec (l=0, r=lst.length()):
+      let k = (l+r) div 2
+      cond
+      | l==k:
+          if lst[l] == target | l+1 | -1
+      | lst[k] == target: k+1
+      | lst[k] > target: rec(l, k)
+      | lst[k] < target: rec(k, r)
+
+
+targets.map((find(lst,_)))
+  |> (to_string.map(_))
+  |> (String.join(_," "))
+  |> println

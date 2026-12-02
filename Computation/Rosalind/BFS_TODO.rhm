@@ -1,0 +1,42 @@
+#lang rhombus
+
+// TODO: this consumes too much memory and the test file from rosalind won't pass
+
+def o = Port.Input.open_string(@str{
+6 6
+4 6
+6 5
+4 3
+3 5
+2 1
+1 4
+})
+
+def [m,n] = o.read_line().split().map(String.to_int(_))
+def edge_list = o.lines().to_list().map(String.split(_," ")).map(String.to_int.map(_))
+
+fun compile(edge_list):
+  let o = MutableMap()
+  for ([a,b] in edge_list):
+    o.set(a,o.get(a,Set{}).add(b))
+  o.snapshot()
+
+def g = compile(edge_list)
+
+fun reach(target):
+  recur rec(cc=Set{1},depth=0):
+    let mutable newcc=Set{}
+    if cc.length()==0
+    | -1
+    | for values(ult=0) (c in cc):
+        break_when ult != 0
+        cond
+        | c == target: depth
+        | g.has_key(c):
+            if(g[c].contains(target))
+            | depth+1
+            | newcc := newcc ++ g[c]
+              rec(newcc, depth+1)
+        | ~else: -1
+
+(1..=m).to_list().map(reach(_))
