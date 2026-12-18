@@ -1,0 +1,20 @@
+[project]
+name = "avoidgame"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "arcade>=3.3",
+]
+
+[build-system]
+requires = ["uv_build>=0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["p01_basic"]
+module-root = ""
+
+[project.scripts]
+p01 = "p01_basic:main"
