@@ -49,7 +49,7 @@ fn main() -> io::Result<()> {
         }
 
         // TODO: Better way to do below.
-        if let [Ok(mut row), Ok(mut col)] =
+        if let &[Ok(mut row), Ok(mut col)] =
             &cin.split(" ").map(|c| c.parse::<u32>()).collect::<Vec<_>>()[..]
         {
             if row > 3 || col > 3 {
@@ -103,15 +103,9 @@ fn print_board(board: [[PosType; 3]; 3]) {
     for row in 0..3 {
         for col in 0..3 {
             match board[row][col] {
-                PosType::None => {
-                    print!("{} ", 0)
-                }
-                PosType::P1 => {
-                    print!("{} ", 1)
-                }
-                PosType::P2 => {
-                    print!("{} ", 2)
-                }
+                PosType::None => print!("{} ", 0),
+                PosType::P1 => print!("{} ", 1),
+                PosType::P2 => print!("{} ", 2),
             }
         }
         println!();
@@ -119,20 +113,12 @@ fn print_board(board: [[PosType; 3]; 3]) {
 }
 
 fn check_tri_equal(p1: PosType, p2: PosType, p3: PosType) -> Option<PosType> {
-    return match (p1, p2, p3) {
-        (PosType::None, PosType::None, PosType::None) => {
-            None
-        }
-        (PosType::P1, PosType::P1, PosType::P1) => {
-            Some(PosType::P1)
-        }
-        (PosType::P2, PosType::P2, PosType::P2) => {
-            Some(PosType::P2)
-        }
-        _ => {
-            None
-        }
-    };
+    match (p1, p2, p3) {
+        (PosType::None, PosType::None, PosType::None) => None,
+        (PosType::P1, PosType::P1, PosType::P1) => Some(PosType::P1),
+        (PosType::P2, PosType::P2, PosType::P2) => Some(PosType::P2),
+        _ => None,
+    }
 }
 
 fn get_lines(board: Board) -> Vec<[PosType; 3]> {
@@ -171,7 +157,7 @@ fn get_lines(board: Board) -> Vec<[PosType; 3]> {
         r.push(a);
     }
 
-    return r;
+    r
 }
 
 fn judge(board: Board) -> PosType {
@@ -182,5 +168,5 @@ fn judge(board: Board) -> PosType {
         }
     }
 
-    return PosType::None;
+    PosType::None
 }
